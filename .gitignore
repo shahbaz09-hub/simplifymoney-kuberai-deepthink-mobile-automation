@@ -1,0 +1,7 @@
+target/
+test-output/
+.idea/
+.vscode/
+*.iml
+*.log
+.DS_Store

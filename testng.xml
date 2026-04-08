@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+    TestNG Suite Configuration
+    Kuber.AI Deep Think Mode — Automation Test Suite
+    Simplify Money | QA Engineer Assignment
+-->
+
+<suite name="KuberAI-DeepThink-Suite" verbose="1" thread-count="1">
+
+    <listeners>
+        <listener class-name="com.simplifymoney.automation.listeners.TestListener"/>
+    </listeners>
+
+    <test name="Kuber.AI Deep Think Mode QnA Tests">
+        <classes>
+            <class name="com.simplifymoney.automation.tests.KuberAIDeepThinkTest"/>
+        </classes>
+    </test>
+
+</suite>
