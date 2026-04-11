@@ -68,8 +68,17 @@ public class TestListener implements ITestListener {
     @Override
     public void onTestSkipped(ITestResult result) {
         log.warn("⏭ TEST SKIPPED: {}", result.getMethod().getMethodName());
+        
+        // If the test was skipped due to a BeforeSuite/BeforeClass failure, onTestStart is never called.
+        // We must ensure the ExtentTest instance is created before logging.
+        if (ExtentReportManager.getTest() == null) {
+            String testName = result.getMethod().getMethodName();
+            String description = result.getMethod().getDescription();
+            ExtentReportManager.createTest(testName, description != null ? description : "Skipped Test");
+        }
+        
         ExtentReportManager.getTest().log(Status.SKIP,
-            "Test skipped: " + result.getThrowable().getMessage());
+            "Test skipped: " + (result.getThrowable() != null ? result.getThrowable().getMessage() : "Unknown reason"));
     }
 
     @Override

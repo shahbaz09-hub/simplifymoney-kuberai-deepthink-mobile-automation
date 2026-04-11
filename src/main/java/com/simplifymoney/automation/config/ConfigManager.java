@@ -15,7 +15,7 @@ import java.util.Properties;
 @Slf4j
 public class ConfigManager {
 
-    private static ConfigManager instance;
+    private static volatile ConfigManager instance;
     private final Properties properties = new Properties();
 
     private ConfigManager() {

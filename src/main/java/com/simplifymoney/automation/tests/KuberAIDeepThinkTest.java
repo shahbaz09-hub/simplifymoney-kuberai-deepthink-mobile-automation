@@ -146,6 +146,7 @@ public class KuberAIDeepThinkTest extends BaseTest {
 
     @Test(
         priority = 5,
+        dependsOnMethods = "tc_DT_004_verifyDeepThinkResponseQuality",
         dataProvider = "deepThinkQuestions",
         description = "TC_DT_005 — Verify Kuber.AI handles multiple financial questions " +
                       "in Deep Think Mode without degradation"
@@ -176,6 +177,7 @@ public class KuberAIDeepThinkTest extends BaseTest {
 
     @Test(
         priority = 6,
+        dependsOnMethods = "tc_DT_004_verifyDeepThinkResponseQuality",
         description = "TC_DT_006 — Verify Deep Think Mode response does not contain " +
                       "server-side error messages or fallback texts"
     )
